@@ -48,9 +48,9 @@ This runs an atlas construction over N images, performing M iterations of atlas 
 
 Results are provided in the main folder in the form of an average image (`averageForm<M>.nii.gz` or `averageDTI<M>.nii.gz` depending on the script). Transformations bringing each individual image on the atlas can be found in the `tempDir` subfolder added by the script:
 
-- `Prefix_<i>_aff_tr.txt`: affine transform from image i toward averageForm<M-1>.nii.gz
-- `Prefix_<i>_bal_tr.nrrd`: non linear transform from affinely transformed image i toward averageForm<M-1>.nii.gz
-- `sum.nii.gz`: average transformation whose inverse should be applied to get transformed images onto averageForm<M>.nii.gz
+- `Prefix_<i>_aff_tr.txt`: affine transform from image i toward `averageForm<M-1>.nii.gz`
+- `Prefix_<i>_bal_tr.nrrd`: non linear transform from affinely transformed image i toward `averageForm<M-1>.nii.gz`
+- `sum.nii.gz`: average transformation whose inverse should be applied to get transformed images onto `averageForm<M>.nii.gz`
 
 # References
 

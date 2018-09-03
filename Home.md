@@ -1,4 +1,4 @@
-# ANIMA: open-source software for medical image processing
+# Anima scripts: open-source scripts for medical image processing
 
 ## Introduction
 

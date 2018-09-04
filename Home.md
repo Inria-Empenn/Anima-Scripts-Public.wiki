@@ -8,7 +8,7 @@ ANIMA Scripts provides a set of scripts, either in python or (for some) Bash she
 
 Here are a few documentation topics regarding the code and research tools available. For any additional question, subscribe to our users list [anima-users@inria.fr](mailto:sympa_inria@inria.fr?subject=subscribe%20anima-users).
 
-* [Installation](https://github.com/Inria-Visages/Anima-Scripts-Public/wiki/Install)
+* [Installation](https://github.com/Inria-Visages/Anima-Scripts-Public/wiki/Installation)
 * [Available scripts](https://github.com/Inria-Visages/Anima-Scripts-Public/wiki/Available-scripts)
 * [Releases](https://github.com/Inria-Visages/Anima-Scripts-Public/releases)
 

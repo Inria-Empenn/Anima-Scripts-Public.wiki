@@ -14,5 +14,8 @@ Anima scripts does not require many things. But here is a list of what is requir
 * Copy / paste the `configParser.sh` file inside the .anima folder in your home folder
 * Unzip the data package in a folder of your choice
 * Update the paths in your config file to match where Anima binaries are and where the additional data folder is (use full paths, no tilde)
+  * anima-scripts-public-root should link to where you cloned this repository
+  * anima should point to where you have the Anima executables
+  * extra-data-root should point to where you have uncompressed the additional data
 
 And you're all setup to go, you can now read about all scripts in the rest of the [wiki](https://github.com/Inria-Visages/Anima-Scripts-Public/wiki)

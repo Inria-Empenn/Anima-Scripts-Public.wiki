@@ -52,6 +52,41 @@ Results are provided in the main folder in the form of an average image (`averag
 - `Prefix_<i>_bal_tr.nrrd`: non linear transform from affinely transformed image i toward `averageForm<M-1>.nii.gz`
 - `sum.nii.gz`: average transformation whose inverse should be applied to get transformed images onto `averageForm<M>.nii.gz`
 
+# Longitudinal atlasing
+
+A longitudinal atlas is constituted of a set of 3D atlases each representing an average model at a given age.
+
+In this case, the 3D atlases are computed up to a rigid transformation accounting both for global and local transformation in the unbiasing step.
+
+Also, a preliminary weighting step is necessary such that, in the creation of an atlas at time _t_, it gives more importance to subjects closer in age to _t_.
+
+## Weighting
+* List of all images paths must be listed in a txt file (i.e. image.txt). One path per line.
+* List of associated ages must be listed in an other txt file (i.e. age.txt).
+* List of desired atlas ages must be listed in a other txt file (i.e. atlasAge.txt).
+
+`Anima-Scripts-Public/atlasing/longitudinal_preparation/animaComputeLongitudinalAtlasWeights.py -a age.txt -i image.txt -o outputFolder -n n -A atlasAge.txt -p Images/Prefix`
+
+This runs the the preparation of everything needed to compute a 4D atlas composed of a set of 3D atlases representatives of ages contained in atlasAge.txt, made using about _n_ subjects.
+```
+output folder
++-- atlas_1
+.
+.
+.
++-- atlas_i
+|  +-- Images
+|  |  +-- Prefix_1.nii.gz
+|  |  .
+|  |  .
+|  |  .
+|  +-- weights.txt
+.
+.
+.
+```
+## Atlasing scripts with longitudinal parameters
+
 # References
 
 1. A. Guimond, J. Meunier, J.P. Thirion. _Average brain models: A convergence study_, Computer Vision and Image Understanding, 77(2):192-210, 2000.

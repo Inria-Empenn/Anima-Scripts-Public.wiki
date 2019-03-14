@@ -65,7 +65,7 @@ Also, a preliminary weighting step is necessary such that, in the creation of an
 * List of associated ages must be listed in an other txt file (i.e. age.txt).
 * List of desired atlas ages must be listed in a other txt file (i.e. atlasAge.txt).
 
-`Anima-Scripts-Public/atlasing/longitudinal_preparation/animaComputeLongitudinalAtlasWeights.py -a age.txt -i image.txt -o outputFolder -n n -A atlasAge.txt -p Images/Prefix`
+`python Anima-Scripts-Public/atlasing/longitudinal_preparation/animaComputeLongitudinalAtlasWeights.py -a age.txt -i image.txt -o outputFolder -n n -A atlasAge.txt -p Images/Prefix`
 
 This runs the the preparation of everything needed to compute a 4D atlas composed of a set of 3D atlases representatives of ages contained in atlasAge.txt, made using about _n_ subjects.
 ```
@@ -86,6 +86,13 @@ output folder
 .
 ```
 ## Atlasing scripts with longitudinal parameters
+
+After the preparation step, for each sub-atlas i, run:
+
+`cd outputFolder/atlas_i`
+
+`python ~/Anima-Scripts-Public/atlasing/anatomical/animaBuildAnatomicalAtlas.py -p Images/Prefix -n <N> -i <M> -c <nCores> --rigid -w weights.txt -b 2 `
+
 
 # References
 

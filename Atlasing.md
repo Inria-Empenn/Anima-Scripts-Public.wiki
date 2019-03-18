@@ -54,20 +54,21 @@ Results are provided in the main folder in the form of an average image (`averag
 
 # Longitudinal atlasing
 
-A longitudinal atlas is constituted of a set of 3D atlases each representing an average model at a given age.
+A longitudinal atlas is constituted of a set of 3D atlases each representing an average model at a given age. In this case, the 3D atlases are computed up to a rigid transformation accounting both for global and local transformation in the unbiasing step.
 
-In this case, the 3D atlases are computed up to a rigid transformation accounting both for global and local transformation in the unbiasing step.
-
-Also, a preliminary weighting step is necessary such that, in the creation of an atlas at time _t_, it gives more importance to subjects closer in age to _t_.
+We provide in the following sub-sections the necessary scripts to compute longitudinal atlases as detailed in [5], strongly based on the previous scripts. A preliminary weighting step is necessary such that, in the creation of an atlas at time _t_, more importance is given to subjects closer in age to _t_.
 
 ## Weighting
-* List of all images paths must be listed in a txt file (i.e. image.txt). One path per line.
-* List of associated ages must be listed in an other txt file (i.e. age.txt).
-* List of desired atlas ages must be listed in a other txt file (i.e. atlasAge.txt).
 
-`python Anima-Scripts-Public/atlasing/longitudinal_preparation/animaComputeLongitudinalAtlasWeights.py -a age.txt -i image.txt -o outputFolder -n n -A atlasAge.txt -p Images/Prefix`
+This script takes as an input all of the following:
+- List of all images paths in a txt file (i.e. image.txt). One path per line
+- List of associated ages in an other txt file (i.e. age.txt)
+- List of desired atlas ages in an other txt file (i.e. atlasAge.txt)
 
-This runs the the preparation of everything needed to compute a 4D atlas composed of a set of 3D atlases representatives of ages contained in atlasAge.txt, made using about _n_ subjects.
+`~/Anima-Scripts-Public/atlasing/longitudinal_preparation/animaComputeLongitudinalAtlasWeights.py -a age.txt -i image.txt -o outputFolder -n n -A atlasAge.txt -p Images/Prefix`
+
+This script call runs the preparation of everything needed to compute a 4D atlas composed of a set of 3D atlases representatives of ages contained in atlasAge.txt, made using about _n_ subjects. It also prepares the folder structure to compute the different atlases in the following step.
+
 ```
 output folder
 +-- atlas_1
@@ -85,14 +86,16 @@ output folder
 .
 .
 ```
+
 ## Atlasing scripts with longitudinal parameters
 
-After the preparation step, for each sub-atlas i, run:
+After the preparation step, to compute each sub-atlas i, simply run one of the atlasing scripts with the appropriate options:
 
 `cd outputFolder/atlas_i`
 
-`python ~/Anima-Scripts-Public/atlasing/anatomical/animaBuildAnatomicalAtlas.py -p Images/Prefix -n <N> -i <M> -c <nCores> --rigid -w weights.txt -b 2 `
+`~/Anima-Scripts-Public/atlasing/anatomical/animaBuildAnatomicalAtlas.py -p Images/Prefix -n <N> -i <M> -c <nCores> --rigid -w weights.txt -b 2`
 
+In the previous line, `animaBuildAnatomicalAtlas` may be replaced by `animaBuildDTIAtlas` to compute a DTI longitudinal atlas.
 
 # References
 
@@ -100,3 +103,4 @@ After the preparation step, for each sub-atlas i, run:
 2. V. Arsigny, O. Commowick, X. Pennec, N. Ayache. _A Log-Euclidean Framework for Statistics on Diffeomorphisms_, 9th International Conference on Medical Image Computing and Computer Assisted Intervention (MICCAI), 924-931, 2006.
 3. Olivier Commowick, Nicolas Wiest-Daesslé, Sylvain Prima. _Automated diffeomorphic registration of anatomical structures with rigid parts: application to dynamic cervical MRI_. 15th International Conference on Medical Image Computing and Computer Assisted Intervention, pp.163-70, 2012.
 4. Ralph Suarez, Olivier Commowick, Sanjay Prabhu, Simon K. Warfield. _Automated delineation of white matter fiber tracts with a multiple region-of-interest approach_. NeuroImage, 59 (4), pp.3690-3700, 2012.
+5. Antoine Legouhy, Olivier Commowick, François Rousseau, Christian Barillot. _Unbiased Longitudinal Brain Atlas Creation Using Robust Linear Registration and Log-Euclidean Framework for Diffeomorphisms_, International Symposium on Biomedical Imaging, 2019.

@@ -2,7 +2,7 @@
 
 ## Introduction
 
-ANIMA Scripts provides a set of scripts, either in python or (for some) Bash shell, contributed by and coming from the research works from the [VISAGES research team](https://www.irisa.fr/visages). These scripts use essentially tools from [Anima](https://github.com/Inria-Visages/Anima-Public) to perform more complex series like image preprocessing, model estimation, atlas creation...
+ANIMA Scripts provides a set of scripts in python contributed by and coming from the research works from the [Empenn research team](https://team.inria.fr/empenn). These scripts use essentially tools from [Anima](https://github.com/Inria-Visages/Anima-Public) to perform more complex series like image preprocessing, model estimation, atlas creation...
 
 ## Documentation
 

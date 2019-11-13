@@ -40,9 +40,9 @@ With this folder structure, two scripts are available that follow the same idea:
 
 To run them, do as follows after going to the main folder in the terminal:
 
-`~/Anima-Scripts-Public/atlasing/anatomical/animaBuildAnatomicalAtlas.sh Images/Prefix <N> <M> <nCores>`
+`~/Anima-Scripts-Public/atlasing/anatomical/animaBuildAnatomicalAtlas.py -p Images/Prefix -n <N> -i <M> -c <nCores>`
 
-`~/Anima-Scripts-Public/atlasing/dti/animaBuildDTIAtlas.sh Images/Prefix <N> <M> <nCores>`
+`~/Anima-Scripts-Public/atlasing/dti/animaBuildDTIAtlas.py -p Images/Prefix -n <N> -i <M> -c <nCores>`
 
 This runs an atlas construction over N images, performing M iterations of atlas creation and asking for nCores cores on each computer of the cluster for each job. 
 
@@ -51,6 +51,14 @@ Results are provided in the main folder in the form of an average image (`averag
 - `Prefix_<i>_aff_tr.txt`: affine transform from image i toward `averageForm<M-1>.nii.gz`
 - `Prefix_<i>_bal_tr.nrrd`: non linear transform from affinely transformed image i toward `averageForm<M-1>.nii.gz`
 - `sum.nii.gz`: average transformation whose inverse should be applied to get transformed images onto `averageForm<M>.nii.gz`
+
+# Online atlasing (iterative centroid)
+
+Online atlasing as explained in [6] works in a different way as the previous scripts. Assuming you hav an atlas output products from the previous scripts, the iterative centroid algorithm adds additional images to form an atlas without having to create it from the ground up. Its call works in the same way as the previous ones:
+
+`~/Anima-Scripts-Public/atlasing/anatomical_iterative_centroid/animaBuildAnatomicalICAtlas.py -p Images/Prefix -s <startPoint> -n <N> -c <nCores>`
+
+The `-s` option gives the number of images already in the atlas. The script will then use the original atlas and additional images up to N to compute the new atlas. It assumes the same data structure as the previous scripts
 
 # Longitudinal atlasing
 
@@ -104,3 +112,4 @@ In the previous line, `animaBuildAnatomicalAtlas` may be replaced by `animaBuild
 3. Olivier Commowick, Nicolas Wiest-Daesslé, Sylvain Prima. _Automated diffeomorphic registration of anatomical structures with rigid parts: application to dynamic cervical MRI_. 15th International Conference on Medical Image Computing and Computer Assisted Intervention, pp.163-70, 2012.
 4. Ralph Suarez, Olivier Commowick, Sanjay Prabhu, Simon K. Warfield. _Automated delineation of white matter fiber tracts with a multiple region-of-interest approach_. NeuroImage, 59 (4), pp.3690-3700, 2012.
 5. Antoine Legouhy, Olivier Commowick, François Rousseau, Christian Barillot. _Unbiased Longitudinal Brain Atlas Creation Using Robust Linear Registration and Log-Euclidean Framework for Diffeomorphisms_, International Symposium on Biomedical Imaging, 2019.
+6. Antoine Legouhy, Olivier Commowick, François Rousseau, Christian Barillot.  _Online Atlasing Using an Iterative Centroid_, MICCAI, 2019.

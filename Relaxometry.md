@@ -4,7 +4,7 @@ This section describes Anima scripts for relaxometry processing.
 
 This script combines several processing steps to compute from a 4D T<sub>2</sub> relaxomaetry sequence (plus possible additional images) T<sub>2</sub> maps or multi-T<sub>2</sub> maps following [1]. This script performs the following preprocessing:
 
-- brain masking either from the provided T1 high resolution image provided using the `-m` option or by default the first volume of the input 4D image
+- brain masking either from the provided T1-weighted high resolution image provided using the `-m` option or by default the first volume of the input 4D image
 - computation of the mono T<sub>2</sub> maps with B1 correction using `animaT2EPGRelaxometryEstimation` [2]
 - computation of multi-T<sub>2</sub> weight maps (modeled as three Gaussians as in [1]) as well as the myelin water fraction using `animaGMMT2RelaxometryEstimation` [1]
 

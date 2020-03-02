@@ -12,5 +12,6 @@ Some of these steps may be discarded using the `--no-*` options available in the
 
 # References
 
-1. Kelvin J Layton, Mark Morelande, David Wright, Peter M Farrell, Bill Moran, Leigh Johnston. _Modelling and estimation of multicomponent T2 distributions_. IEEE transactions on medical imaging, 32(8):1423–34, 2013.
-2. S. Chatterjee, O. Commowick, O. Afacan, B. Combes, A. Kerbrat, S.K. Warfield, C. Barillot. _A 3-year follow-up study of enhancing and non enhancing multiple sclerosis lesions in MS patients with clinically isolated syndrom using a multi-compartment T2 relaxometry model_, ISMRM, 2018.
+1. S. Chatterjee, O. Commowick, O. Afacan, B. Combes, A. Kerbrat, S.K. Warfield, C. Barillot. _A 3-year follow-up study of enhancing and non enhancing multiple sclerosis lesions in MS patients with clinically isolated syndrom using a multi-compartment T2 relaxometry model_, ISMRM, 2018.
+2. Kelvin J Layton, Mark Morelande, David Wright, Peter M Farrell, Bill Moran, Leigh Johnston. _Modelling and estimation of multicomponent T2 distributions_. IEEE transactions on medical imaging, 32(8):1423–34, 2013.
+
